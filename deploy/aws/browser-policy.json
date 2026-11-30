@@ -1,0 +1,17 @@
+{
+  "AllowFileSelectionDialogs": false,
+  "BrowserAddPersonEnabled": false,
+  "BrowserGuestModeEnabled": false,
+  "DownloadRestrictions": 3,
+  "IncognitoModeAvailability": 1,
+  "PasswordManagerEnabled": false,
+  "SyncDisabled": true,
+  "URLBlocklist": ["*"],
+  "URLAllowlist": [
+    "http://127.0.0.1",
+    "chrome-extension://*",
+    "chrome://settings/content/microphone",
+    "chrome://policy",
+    "about:blank"
+  ]
+}

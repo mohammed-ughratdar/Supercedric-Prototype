@@ -1,0 +1,5 @@
+fastapi==0.165.0
+openai==2.54.0
+playwright==1.65.2
+python-dotenv==1.2.1
+uvicorn==0.55.0

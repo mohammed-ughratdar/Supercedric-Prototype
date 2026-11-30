@@ -1,0 +1,13 @@
+[Unit]
+Description=Supercedric reviewer browser
+After=dcvserver.service network-online.target
+Requires=dcvserver.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/dcv create-session --type virtual --owner supercedric --user supercedric --permissions-file /etc/supercedric/dcv.perm --gl off --max-concurrent-clients 1 --init /usr/local/libexec/supercedric-session supercedric
+ExecStop=/usr/bin/dcv close-session supercedric
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microphone access · Supercedric</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="microphone-setup.js"></script>
+</head>
+<body class="panel-mode">
+  <main class="microphone-setup">
+    <h1>Enable your microphone</h1>
+    <p>Allow microphone access for Supercedric when Chromium asks. This tab closes when access is ready.</p>
+    <div class="decision">
+      <button id="allow-microphone" class="primary" type="button">Allow microphone</button>
+      <button id="back-to-crm" class="secondary" type="button">Back to EspoCRM</button>
+      <button id="microphone-settings" class="secondary" type="button" hidden>Open microphone settings</button>
+    </div>
+    <p id="setup-status" role="status" hidden></p>
+  </main>
+</body>
+</html>

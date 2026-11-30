@@ -1,0 +1,7 @@
+.venv/
+.deploy/
+__pycache__/
+.env
+.env.*
+!.env.example
+*.[mM][dD]

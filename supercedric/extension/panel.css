@@ -1,0 +1,44 @@
+.panel-mode {
+  color-scheme: light;
+  --background: #f7f9fb;
+  --panel: #fff;
+  --surface: #ebf1f6;
+  --border: #d7e0e8;
+  --text: #142b3e;
+  --muted: #506774;
+  --accent: #12694f;
+  --accent-hover: #c4eddf;
+  --danger: #9b3425;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.assistant-header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 1rem; }
+.assistant-header h1 { font-size: 1.125rem; letter-spacing: -.025em; margin-bottom: .3rem; }
+.assistant-content { min-height: 0; flex: 1; display: flex; flex-direction: column; overflow: auto; }
+.panel-mode .messages { flex: 1 1 8rem; min-height: 6rem; gap: .75rem; }
+.panel-mode .message { max-width: 96%; }
+.panel-mode .message-text { font-size: .94rem; }
+.panel-mode .message[data-role="user"] .message-text { background: #e0f2ea; border-color: #c5e1d2; }
+.panel-mode .proposal { margin: 0 .75rem .65rem; border: 1px solid var(--border); border-radius: .6rem; background: var(--panel); padding: .7rem; }
+.panel-mode .deal-name { padding: .15rem 0 .55rem; }
+.panel-mode .stage-pair .target { background: #e7f5ef; border-color: #c5e1d2; }
+.panel-mode .decision { flex-wrap: wrap; }
+.confirmation-hint { flex-basis: 100%; color: var(--muted); font-size: .875rem; }
+.panel-mode .primary { background: #d5f1e6; border-color: #b7dfcf; }
+.panel-mode .primary:hover:not(:disabled) { background: var(--accent-hover); }
+.panel-mode .browser-activity { border-top: 1px solid var(--border); font-size: .875rem; }
+.panel-mode .browser-activity summary { cursor: pointer; color: var(--muted); padding: .55rem .9rem; }
+.panel-mode .browser-activity .activity { max-height: 7rem; overflow: auto; }
+.panel-mode .composer { background: var(--panel); padding: .7rem .75rem .8rem; }
+.panel-mode .composer form { gap: .45rem; }
+.panel-mode textarea { background: var(--background); }
+.voice-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin-bottom: .7rem; }
+.voice-controls button { font-size: .875rem; background: var(--surface); }
+.voice-controls button[aria-pressed="true"] { background: #e7f5ef; border-color: #b7dfcf; color: var(--accent); }
+.voice-controls span { color: var(--muted); font-size: .875rem; }
+.microphone-setup { max-width: 33rem; width: calc(100% - 2rem); margin: 10vh auto 0; padding: 1.5rem; background: var(--panel); border: 1px solid var(--border); border-radius: .85rem; }
+.microphone-setup p { color: var(--muted); }
+.microphone-setup .decision { margin-block: 1rem; }

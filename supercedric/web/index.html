@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supercedric · Opportunity Assistant</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="Supercedric home"><span class="brand-mark" aria-hidden="true">S</span><span>Supercedric</span></a>
+      <p id="session-state" class="session-state" role="status" data-phase="connecting">Connecting</p>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="intro">
+      <h1>Opportunity assistant</h1>
+      <p>Find a deal, preview its next stage, and confirm the change in EspoCRM.</p>
+    </div>
+
+    <div class="workspace-grid">
+      <div class="chat-column">
+        <section class="panel conversation" aria-labelledby="chat-title">
+          <div class="panel-heading"><h2 id="chat-title">Conversation</h2></div>
+          <div id="messages" class="messages" role="log" aria-label="Chat transcript"></div>
+          <p id="connection-error" class="connection-error" role="alert" hidden></p>
+          <div class="composer">
+            <button id="example" class="example" type="button" hidden></button>
+            <form id="composer-form">
+              <label class="sr-only" for="message">Message</label>
+              <textarea id="message" rows="2" maxlength="1000" placeholder="Name an opportunity and its next stage…" disabled></textarea>
+              <button id="send" type="submit" class="primary" disabled>Send</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="panel activity-panel" aria-labelledby="activity-title">
+          <div class="panel-heading"><h2 id="activity-title">CRM activity</h2></div>
+          <p id="no-activity" class="panel-description">Browser actions will appear here.</p>
+          <ol id="activity" class="activity" aria-live="polite" hidden></ol>
+        </section>
+      </div>
+
+      <div class="crm-column">
+        <section class="panel preview" aria-labelledby="preview-title">
+          <div class="panel-heading">
+            <h2 id="preview-title">Stage change</h2>
+            <span id="proposal-state" class="proposal-state" hidden></span>
+          </div>
+          <p id="no-proposal" class="panel-description">The current and proposed stages will appear here.</p>
+          <div id="proposal" class="proposal" hidden>
+            <p id="deal-name" class="deal-name"></p>
+            <dl class="stage-pair">
+              <div><dt id="current-label">Current stage</dt><dd id="current-stage"></dd></div>
+              <div class="target"><dt id="target-label">Proposed stage</dt><dd id="target-stage"></dd></div>
+            </dl>
+            <div id="decision" class="decision" hidden>
+              <button id="confirm" type="button" class="primary">Confirm change</button>
+              <button id="cancel" type="button" class="secondary">Cancel</button>
+            </div>
+            <a id="verified-link" class="verified-link" target="_blank" rel="noopener noreferrer" hidden>Open opportunity in EspoCRM</a>
+          </div>
+        </section>
+
+        <section class="panel browser-panel" aria-labelledby="browser-title">
+          <div class="panel-heading">
+            <h2 id="browser-title">CRM browser</h2>
+            <span id="browser-state" class="browser-state">Waiting</span>
+          </div>
+          <div class="browser-view">
+            <p id="browser-placeholder">The browser opens when you ask about a deal.</p>
+            <img id="browser-frame" alt="Live view of the EspoCRM browser" width="1440" height="960" hidden>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

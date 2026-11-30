@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supercedric</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="panel.css">
+  <script src="config.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body class="panel-mode">
+  <header class="assistant-header">
+    <h1>Opportunity assistant</h1>
+    <p id="session-state" class="session-state" role="status" data-phase="connecting">Connecting</p>
+  </header>
+
+  <main class="assistant-content">
+    <div id="messages" class="messages" role="log" aria-label="Chat transcript"></div>
+    <section id="proposal" class="proposal" aria-label="Stage change" hidden>
+      <span id="proposal-state" class="proposal-state"></span>
+      <p id="deal-name" class="deal-name"></p>
+      <dl class="stage-pair">
+        <div><dt id="current-label">Current stage</dt><dd id="current-stage"></dd></div>
+        <div class="target"><dt id="target-label">Proposed stage</dt><dd id="target-stage"></dd></div>
+      </dl>
+      <div id="decision" class="decision" hidden>
+        <p class="confirmation-hint">Say “Save it, please” to confirm or “Cancel” to discard.</p>
+        <button id="confirm" type="button" class="primary">Confirm change</button>
+        <button id="cancel" type="button" class="secondary">Cancel</button>
+      </div>
+    </section>
+    <details class="browser-activity">
+      <summary>CRM activity</summary>
+      <p id="no-activity" class="panel-description">Browser actions will appear here.</p>
+      <ol id="activity" class="activity" aria-live="polite" hidden></ol>
+    </details>
+  </main>
+
+  <p id="connection-error" class="connection-error" role="alert" hidden></p>
+  <div class="composer">
+    <div class="voice-controls">
+      <button id="voice-toggle" class="secondary" type="button" aria-pressed="false" disabled>Start voice</button>
+      <span id="voice-status" role="status">Voice off</span>
+    </div>
+    <audio id="voice-playback" hidden></audio>
+    <button id="example" class="example" type="button" hidden></button>
+    <form id="composer-form">
+      <label class="sr-only" for="message">Message</label>
+      <textarea id="message" rows="2" maxlength="1000" placeholder="Ask about the deal on screen…" disabled></textarea>
+      <button id="send" type="submit" class="primary" disabled>Send</button>
+    </form>
+  </div>
+</body>
+</html>
